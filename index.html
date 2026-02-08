@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>تقرير مؤشرات الأداء التنفيذي والمالي</title>
+<style>
+    :root{
+      --bg:#0b1220;
+      --text:#eaf0ff;
+      --muted:#a7b4d6;
+      --line:rgba(255,255,255,.10);
+      --accent:#19b6b4;
+      --accent2:#caa34a;
+      --good:#2ecc71;
+      --bad:#ff5a6a;
+      --shadow: 0 10px 24px rgba(0,0,0,.30);
+      --r:16px;
+      --ar: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--ar);
+      background: radial-gradient(1200px 700px at 80% -20%, rgba(25,182,180,.25), transparent 55%),
+                  radial-gradient(900px 600px at 10% 10%, rgba(202,163,74,.18), transparent 50%),
+                  var(--bg);
+      color:var(--text);
+    }
+    .wrap{max-width:1320px;margin:0 auto;padding:20px 18px 40px}
+    header{
+      display:flex; gap:14px; align-items:flex-start; justify-content:space-between;
+      padding:16px 16px 14px; border:1px solid var(--line); border-radius:var(--r);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+    }
+    h1{margin:0;font-size:20px;letter-spacing:.2px}
+    .sub{color:var(--muted);font-size:12px;line-height:1.7;margin-top:6px}
+    .controls{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-start}
+    .btn,.file{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:12px;
+      transition:.15s;
+    }
+    .btn:hover{transform:translateY(-1px); border-color:rgba(25,182,180,.55)}
+    input[type="file"]{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+    .file{position:relative;overflow:hidden}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px dashed rgba(255,255,255,.20);
+      background: rgba(255,255,255,.03);
+      padding:8px 10px; border-radius:999px; font-size:12px; color:var(--muted)
+    }
+    .pill .dot{width:8px;height:8px;border-radius:50%}
+    .dot.ok{background:var(--good)} .dot.no{background:var(--bad)}
+    .grid{margin-top:14px; display:grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap:12px;}
+    .card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02));
+      border-radius:var(--r);
+      padding:14px;
+      box-shadow: var(--shadow);
+      min-height: 70px;
+    }
+    .kpi{display:flex; align-items:flex-end; justify-content:space-between; gap:10px}
+    .kpi .k{color:var(--muted);font-size:12px;margin-bottom:6px}
+    .kpi .v{font-size:24px;font-weight:800;letter-spacing:.2px}
+    .kpi .s{font-size:12px;color:var(--muted)}
+    .section-title{
+      margin:0 0 10px;
+      font-size:14px; color:var(--text);
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .section-title small{color:var(--muted);font-weight:500}
+    .filters{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      margin: 8px 0 10px;
+    }
+    select, input[type="text"], input[type="number"], input[type="url"]{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:10px 10px;
+      border-radius:12px;
+      font-size:12px;
+      outline:none;
+    }
+    select option{background:#08101d}
+    .span-12{grid-column: span 12;}
+    .span-6{grid-column: span 6;}
+    .span-4{grid-column: span 4;}
+    .span-3{grid-column: span 3;}
+
+    table{width:100%; border-collapse:collapse; font-size:12px; overflow:hidden; border-radius:12px}
+    th, td{padding:10px 10px; border-bottom:1px solid rgba(255,255,255,.08); vertical-align:top}
+    th{color:var(--muted); font-weight:700; text-align:right; background: rgba(255,255,255,.03)}
+    tr:hover td{background: rgba(25,182,180,.06)}
+    .muted{color:var(--muted)}
+    .num{direction:ltr; unicode-bidi:plaintext; font-variant-numeric: tabular-nums;}
+    .nowrap{white-space:nowrap}
+    .hint{font-size:12px;color:var(--muted);line-height:1.7}
+    .bar{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.10)}
+    .bar>i{display:block;height:100%;background: linear-gradient(90deg, rgba(25,182,180,.95), rgba(202,163,74,.85));width:0%}
+    .mini{
+      display:grid; grid-template-columns: 1fr auto; gap:10px; align-items:center;
+      padding:10px 12px; border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      margin-bottom:8px;
+    }
+    .mini .t{color:var(--muted); font-size:12px}
+    .mini .n{font-weight:800; font-size:13px}
+
+    .kpi-btn{cursor:pointer; user-select:none; transition:.15s;}
+    .kpi-btn:hover{transform:translateY(-1px); border-color:rgba(25,182,180,.55);}
+    .kpi-btn.active{border-color:rgba(25,182,180,.70);}
+
+    /* Compact KPI buttons */
+    .mini.kpi-btn.compact{padding:8px 10px;border-radius:12px}
+    .mini.kpi-btn.compact .t{font-size:11px}
+    .mini.kpi-btn.compact .n{font-size:16px}
+    
+    /* Ensure sections look consistent */
+    .card{max-width:100%}
+
+    /* Consistent table width */
+    table{width:100%; table-layout:fixed}
+    .card{overflow:hidden}
+
+
+    /* Print (Board-ready) */
+    @media print{
+
+      /* --- Print improvements (v4) --- */
+      header .sub{ display:none !important; } /* avoid duplicate date-range line */
+      .card, .mini{ break-inside: avoid; page-break-inside: avoid; }
+      table{ break-inside: auto; page-break-inside: auto; }
+      thead{ display: table-header-group; }
+      tfoot{ display: table-footer-group; }
+      tr{ break-inside: avoid; page-break-inside: avoid; }
+      .page-break{ break-before: page; page-break-before: always; }
+      table{ font-size: 10px; }
+      th, td{ padding: 7px 7px; }
+      .grid{ gap: 8px; }
+      body{ background:#fff; color:#111; }
+      .wrap{ max-width:none; padding:0; }
+      header .controls, header .sub .how, .no-print{ display:none !important; }
+      header{
+        box-shadow:none; border:0; background:#fff; padding:0 0 10px; margin-bottom:8px;
+      }
+      .print-head{ display:block !important; }
+      .card{ box-shadow:none; border:1px solid #d9d9d9; background:#fff; overflow:visible; }
+      .section-title{ color:#111; }
+      .section-title small, .muted, .kpi .s, .kpi .k{ color:#333 !important; }
+      table{ border:1px solid #d9d9d9; border-radius:0; }
+      th{ background:#f3f3f3; color:#222; border-bottom:1px solid #d9d9d9; }
+      td{ color:#111; border-bottom:1px solid #e5e5e5; }
+      tr:hover td{ background:#fff; }
+      .bar{ border:1px solid #d9d9d9; background:#f2f2f2; }
+      .bar>i{ background:#222; }
+
+
+      /* --- KPI print alignment (v16) --- */
+      .mini.kpi-btn,
+      .kpi{
+        display:flex !important;
+        flex-direction:column !important;
+        align-items:flex-start !important;
+        gap:6px !important;
+      }
+      .mini .t,
+      .kpi .k{
+        font-size:11px !important;
+        font-weight:600 !important;
+        line-height:1.4 !important;
+      }
+      .mini .n,
+      .kpi .v{
+        font-size:16px !important;
+        font-weight:800 !important;
+        margin-top:2px !important;
+        align-self:flex-end !important;
+        direction:ltr !important;
+        unicode-bidi:plaintext !important;
+        font-variant-numeric: tabular-nums !important;
+      }
+
+    }
+    @page{ size: A4 landscape; margin: 8mm; }
+    .print-head{display:none; margin-top:6px; padding:10px 0 8px; border-bottom:2px solid #222;}
+    .print-head h2{margin:0; font-size:16px}
+    .print-head .meta{margin-top:4px; font-size:12px; color:#333}
+  
+/* --- Table alignment fixes --- */
+table thead th{
+  text-align:center !important;
+  vertical-align:middle !important;
+}
+table tbody td{
+  vertical-align:middle !important;
+}
+table tbody td.num,
+table tbody td.date{
+  text-align:center !important;
+}
+
+
+/* --- Consistent alignment across report --- */
+th, td{ text-align:right; }
+td.num, th.num, td.date{ text-align:center !important; }
+tbody td{ line-height:1.45; }
+
+
+
+/* --- Table visibility improvements (v18) --- */
+/* Allow table columns to size naturally while keeping header widths as hints */
+table{ table-layout:auto; }
+/* Show long text without being clipped; keep numbers/date centered as before */
+td{ word-break:break-word; white-space:normal; }
+/* Enable horizontal scroll on screen for wide tables (prevents clipping) */
+.card.table-wrap{ overflow-x:auto; overflow-y:visible; }
+/* Keep table header sticky feel off; just ensure it renders fully */
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div>
+<h1>تقرير مؤشرات الأداء التنفيذي والمالي</h1>
+<div class="sub">
+<span class="how">١) اضغط <b>تحميل CSV</b> واختر ملف البيانات. ٢) للتصدير اضغط <b>طباعة / PDF</b>.</span><br class="how"/>
+<span class="muted">نطاق البيانات (تاريخ الإسناد):</span> <b id="dateRange">—</b>
+</div>
+<div class="print-head">
+<h2>تقرير مؤشرات الأداء التنفيذي والمالي</h2>
+<div class="meta">نطاق البيانات (تاريخ الإسناد): <span class="num" id="dateRangePrint">—</span></div>
+</div>
+</div>
+<div class="controls no-print">
+<label class="file btn">
+          تحميل CSV
+          <input accept=".csv,text/csv" id="csvFile" type="file"/>
+</label>
+<button class="btn" id="printBtn">طباعة / PDF</button>
+<button class="btn" id="gsRefreshBtn" title="تحديث البيانات من Google Sheet">تحديث من Google Sheet</button>
+<button class="btn" id="gsAutoBtn" title="تحديث تلقائي (يتطلب أن يكون الشيت منشور CSV)">تحديث تلقائي: إيقاف</button>
+<select id="gsInterval" title="فترة التحديث التلقائي" style="min-width:110px">
+  <option value="30">كل 30 ثانية</option>
+  <option value="60" selected>كل 60 ثانية</option>
+  <option value="180">كل 3 دقائق</option>
+  <option value="300">كل 5 دقائق</option>
+</select>
+<input id="gsUrl" class="num" type="url" placeholder="ضع رابط Google Sheet CSV (export?format=csv&gid=...)" style="min-width:420px;max-width:520px" />
+<div class="pill" id="statusPill">
+<span class="dot no"></span>
+<span>لم يتم تحميل ملف بعد</span>
+</div>
+</div>
+</header>
+<!-- Global Filters (Screen only) -->
+<div class="card span-12 no-print" style="margin-top:12px;">
+<div class="section-title">
+<span>فلاتر التقرير (شاملة)</span>
+<small class="muted">تؤثر على الملخص + التنفيذي + المالي — لا تظهر في PDF</small>
+</div>
+<div class="filters">
+<select id="gGeneral"><option value="">كل الحالات العامة</option></select>
+<select id="gExec"><option value="">كل الحالات التنفيذية</option></select>
+<select id="gFin"><option value="">كل الحالات المالية</option></select>
+<select id="gLocation"><option value="">كل المواقع</option></select>
+<select id="gProject"><option value="">كل أنواع المشاريع</option></select>
+<select id="gBillType"><option value="">كل أنواع المستخلص</option></select>
+<input id="gFrom" title="من تاريخ" type="date"/>
+<input id="gTo" title="إلى تاريخ" type="date"/>
+<input id="gQ" placeholder="بحث سريع (رقم المعاملة / أمر العمل)..." type="text"/>
+<button class="btn" id="gReset">إعادة ضبط</button>
+<button class="btn" id="gPrint">PDF / طباعة</button>
+</div>
+<div class="hint muted" id="gInfo"></div>
+</div>
+<div class="grid">
+<div class="card span-3"><div class="kpi"><div><div class="k">إجمالي المعاملات</div><div class="v num" id="kTotal">—</div></div><div class="s muted">بعد فلاتر التقرير</div></div></div>
+<div class="card span-3"><div class="kpi"><div><div class="k">مغلقة (تنفيذي + مالي)</div><div class="v num" id="kClosedBoth">—</div></div><div class="s muted" id="kClosedBothPct">—</div></div></div>
+<div class="card span-3"><div class="kpi"><div><div class="k">مفتوحة \(تنفيذي \+ مالي\)</div><div class="v num" id="kOpenBoth">—</div></div><div class="s muted" id="kOpenBothPct">—</div></div></div>
+<div class="card span-3"><div class="kpi"><div><div class="k">المعاملات الملغية</div><div class="v num" id="kCanceled">—</div></div><div class="s muted" id="kCanceledPct">—</div></div></div>
+<div class="card span-3"><div class="kpi"><div><div class="k">مجموع القيمة التقديرية</div><div class="v num" id="kEst">—</div></div><div class="s muted">SAR</div></div></div>
+<div class="card span-3"><div class="kpi"><div><div class="k">مجموع القيمة الفعلية</div><div class="v num" id="kAct">—</div></div><div class="s muted">SAR</div></div></div>
+<div class="card span-3"><div class="kpi"><div><div class="k">مجموع المحصل</div><div class="v num" id="kPaid">—</div></div><div class="s muted">SAR</div></div></div>
+<div class="card span-3"><div class="kpi"><div><div class="k">مجموع المتبقي</div><div class="v num" id="kRem">—</div></div><div class="s muted" id="kCollectPct">—</div></div></div>
+</div>
+<div class="grid">
+<div class="card span-6">
+<div class="section-title"><span>الأداء التنفيذي</span><small class="muted">الالتزام بـ SLA</small></div>
+<div class="mini"><div><div class="t">نسبة الالتزام بـ SLA التنفيذي</div><div class="bar"><i id="execSlaBar"></i></div></div><div class="n num" id="execSlaPct">—</div></div>
+<div class="grid" style="grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;">
+<div class="mini" style="grid-column: span 6;"><div><div class="t">متوسط مدة التنفيذ (يوم)</div></div><div class="n num" id="execAvg">—</div></div>
+<div class="mini" style="grid-column: span 6;"><div><div class="t">متوسط تأخر التنفيذ (يوم)</div></div><div class="n num" id="execLateAvg">—</div></div>
+</div>
+</div>
+<div class="card span-6">
+<div class="section-title"><span>الأداء المالي</span><small class="muted">الالتزام بـ SLA</small></div>
+<div class="mini"><div><div class="t">نسبة الالتزام بـ SLA المالي</div><div class="bar"><i id="finSlaBar"></i></div></div><div class="n num" id="finSlaPct">—</div></div>
+<div class="grid" style="grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;">
+<div class="mini" style="grid-column: span 6;"><div><div class="t">متوسط مدة الإقفال المالي (يوم)</div></div><div class="n num" id="finAvg">—</div></div>
+<div class="mini" style="grid-column: span 6;"><div><div class="t">متوسط تأخر المالي (يوم)</div></div><div class="n num" id="finLateAvg">—</div></div>
+</div>
+</div>
+<div class="card span-12">
+<div class="section-title"><span>اختناق المسار (Bottleneck)</span><small class="muted">الأيام + النِّسب (بعد فلاتر التقرير)</small></div>
+<div class="grid" style="grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;">
+<div class="mini" style="grid-column: span 4;">
+<div>
+<div class="t">متوسط الاختناق التنفيذي (يوم)</div>
+<div class="muted" style="margin-top:2px;">(أيام تأخر التنفيذ)</div>
+</div>
+<div class="n num" id="bnExecDays">—</div>
+</div>
+<div class="mini" style="grid-column: span 4;">
+<div>
+<div class="t">متوسط اختناق الانتقال للمالي (يوم)</div>
+<div class="muted" style="margin-top:2px;">(مدة الانتقال للمالي)</div>
+</div>
+<div class="n num" id="bnTransDays">—</div>
+</div>
+<div class="mini" style="grid-column: span 4;">
+<div>
+<div class="t">متوسط الاختناق المالي (يوم)</div>
+<div class="muted" style="margin-top:2px;">(عدد أيام التأخير المالي)</div>
+</div>
+<div class="n num" id="bnFinDays">—</div>
+</div>
+</div>
+<div class="grid" style="grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;margin-top:10px;">
+<div class="mini" style="grid-column: span 12;">
+<div>
+<div class="t">توزيع الاختناق حسب المسار (نسبة من المعاملات المتأخرة)</div>
+<div class="muted" style="margin-top:8px;display:grid;gap:6px;">
+<div>
+<div class="muted" style="display:flex;justify-content:space-between;gap:10px;">
+<span>تنفيذي</span><span class="num" id="bnPctExec">—</span>
+</div>
+<div class="bar"><i id="bnBarExec"></i></div>
+</div>
+<div>
+<div class="muted" style="display:flex;justify-content:space-between;gap:10px;">
+<span>انتقال للمالي</span><span class="num" id="bnPctTrans">—</span>
+</div>
+<div class="bar"><i id="bnBarTrans"></i></div>
+</div>
+<div>
+<div class="muted" style="display:flex;justify-content:space-between;gap:10px;">
+<span>مالي</span><span class="num" id="bnPctFin">—</span>
+</div>
+<div class="bar"><i id="bnBarFin"></i></div>
+</div>
+</div>
+<div class="muted" style="margin-top:10px;display:flex;gap:12px;flex-wrap:wrap;">
+<span>عدد المعاملات المتأخرة: <b class="num" id="bnDelayedCount">—</b></span>
+</div>
+</div>
+<div class="n" style="text-align:left;">
+<div class="muted" style="font-size:12px;">الاستنتاج التنفيذي</div>
+<div id="bnInsight" style="font-weight:800;font-size:13px;line-height:1.5;margin-top:4px;">—</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card span-4">
+<div class="section-title"><span>ملخص حسب نوع المشروع</span><small>Top 8</small></div>
+<div id="byProject"></div>
+</div>
+<div class="card span-4">
+<div class="section-title"><span>ملخص حسب الموقع</span><small>Top 8</small></div>
+<div id="byLocation"></div>
+</div>
+<div class="card span-4">
+<div class="section-title"><span>ملخص حسب نوع العمل</span><small>Top 8</small></div>
+<div id="byWorkType"></div>
+</div>
+</div>
+<div class="grid">
+<div class="card span-12 page-break table-wrap">
+<div class="section-title">
+<span>التنفيذي</span>
+<small class="muted">فلاتر خاصة بالجدول (لا تظهر في PDF)</small>
+</div>
+<div class="grid" style="grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;margin:10px 0 6px;">
+<div class="mini kpi-btn compact" data-mode="all" id="execKpiAll" role="button" style="grid-column: span 2;" tabindex="0">
+<div><div class="t">إجمالي التنفيذي</div></div>
+<div class="n num" id="execKTotal">—</div>
+</div>
+<div class="mini kpi-btn compact" data-mode="done" id="execKpiDone" role="button" style="grid-column: span 2;" tabindex="0">
+<div><div class="t">المنجز تنفيذي</div></div>
+<div class="n num" id="execKDone">—</div>
+</div>
+<div class="mini kpi-btn compact" data-mode="open" id="execKpiOpen" role="button" style="grid-column: span 2;" tabindex="0">
+<div><div class="t">المفتوح تنفيذي</div></div>
+<div class="n num" id="execKOpen">—</div>
+</div>
+<div class="mini kpi-btn compact" data-mode="late" id="execKpiLate" role="button" style="grid-column: span 2;" tabindex="0">
+<div><div class="t">المتأخر تنفيذي</div></div>
+<div class="n num" id="execKLate">—</div>
+</div>
+<div class="mini kpi-btn compact" data-mode="near" id="execKpiNear" role="button" style="grid-column: span 2;" tabindex="0">
+<div><div class="t">شارف على تجاوز SLA</div></div>
+<div class="n num" id="execKNear">—</div>
+</div>
+</div>
+<div class="filters no-print">
+<select id="exStatus"><option value="">كل الحالات التنفيذية</option></select>
+<select id="exLocation"><option value="">كل المواقع</option></select>
+<select id="exProject"><option value="">كل أنواع المشاريع</option></select>
+<input id="exDelayMin" min="0" placeholder="تأخير من" type="number"/>
+<input id="exDelayMax" min="0" placeholder="تأخير إلى" type="number"/>
+<input id="exQ" placeholder="بحث (رقم المعاملة / أمر العمل)..." type="text"/>
+<select id="exLimit">
+<option selected="" value="5">إظهار 5</option>
+<option value="10">إظهار 10</option>
+<option value="25">إظهار 25</option>
+<option value="all">إظهار الكل</option>
+</select>
+<button class="btn" id="exReset">إعادة ضبط</button>
+</div>
+<table>
+<thead>
+<tr>
+<th style="width:120px">رقم المعاملة</th>
+<th style="width:120px">أمر العمل</th>
+<th style="width:110px">التنفيذ</th>
+<th style="width:130px">تاريخ الإسناد</th>
+<th style="width:140px">الحالة التنفيذية</th>
+<th style="width:150px">أيام التأخير في التنفيذ</th>
+<th style="width:140px">الإجراء</th>
+<th style="width:260px">سبب تعليق الإجراء</th>
+<th style="width:120px">الموقع</th>
+<th style="width:140px">نوع المشروع</th>
+</tr>
+</thead>
+<tbody id="execTbody">
+<tr><td class="muted" colspan="10">حمّل ملف CSV لعرض النتائج…</td></tr>
+</tbody>
+</table>
+<div class="hint muted" id="execInfo" style="margin-top:8px"></div>
+</div>
+<div class="card span-12 page-break table-wrap">
+<div class="section-title">
+<span>المالي</span>
+<small class="muted">فلاتر خاصة بالجدول (لا تظهر في PDF)</small>
+</div>
+<div class="grid" style="grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;margin:10px 0 6px;">
+<div class="mini kpi-btn compact" data-mode="all" id="finKpiAll" role="button" style="grid-column: span 2;" tabindex="0">
+<div><div class="t">إجمالي المالي</div></div>
+<div class="n num" id="finKTotal">—</div>
+</div>
+<div class="mini kpi-btn compact" data-mode="done" id="finKpiDone" role="button" style="grid-column: span 2;" tabindex="0">
+<div><div class="t">المنجز مالي</div></div>
+<div class="n num" id="finKDone">—</div>
+</div>
+<div class="mini kpi-btn compact" data-mode="open" id="finKpiOpen" role="button" style="grid-column: span 2;" tabindex="0">
+<div><div class="t">المفتوح مالي</div></div>
+<div class="n num" id="finKOpen">—</div>
+</div>
+<div class="mini kpi-btn compact" data-mode="late" id="finKpiLate" role="button" style="grid-column: span 2;" tabindex="0">
+<div><div class="t">المتأخر مالي</div></div>
+<div class="n num" id="finKLate">—</div>
+</div>
+<div class="mini kpi-btn compact" data-mode="wait155" id="finKpiWait155" role="button" style="grid-column: span 2;" tabindex="0">
+<div><div class="t">بانتظار دخول 155</div></div>
+<div class="n num" id="finKWait155">—</div>
+</div>
+<div class="mini kpi-btn compact" data-mode="near" id="finKpiNear" role="button" style="grid-column: span 2;" tabindex="0">
+<div><div class="t">شارف على تجاوز SLA</div></div>
+<div class="n num" id="finKNear">—</div>
+</div>
+</div>
+<div class="filters no-print">
+<select id="fiStatus"><option value="">كل الحالات المالية</option></select>
+<select id="fiLocation"><option value="">كل المواقع</option></select>
+<select id="fiProject"><option value="">كل أنواع المشاريع</option></select>
+<input id="fiDelayMin" min="0" placeholder="تأخير من" type="number"/>
+<input id="fiDelayMax" min="0" placeholder="تأخير إلى" type="number"/>
+<input id="fiQ" placeholder="بحث (رقم المعاملة / أمر العمل)..." type="text"/>
+<select id="fiLimit">
+<option selected="" value="5">إظهار 5</option>
+<option value="10">إظهار 10</option>
+<option value="25">إظهار 25</option>
+<option value="all">إظهار الكل</option>
+</select>
+<button class="btn" id="fiReset">إعادة ضبط</button>
+</div>
+<table>
+<thead>
+<tr>
+<th style="width:120px">رقم المعاملة</th>
+<th style="width:120px">أمر العمل</th>
+<th style="width:140px">الحالة المالية</th>
+<th style="width:160px">عدد أيام التأخير المالي</th>
+<th style="width:150px">الإجراء</th>
+<th style="width:260px">سبب تعليق الإجراء</th>
+<th style="width:140px">دخول المالي (155)</th>
+<th style="width:120px">الموقع</th>
+<th style="width:140px">نوع المشروع</th>
+</tr>
+</thead>
+<tbody id="finTbody">
+<tr><td class="muted" colspan="9">حمّل ملف CSV لعرض النتائج…</td></tr>
+</tbody>
+</table>
+<div class="hint muted" id="finInfo" style="margin-top:8px"></div>
+</div>
+<div class="card span-12">
+<div class="section-title"><span>معلومات الملف</span><small class="muted" id="meta">—</small></div>
+<div class="hint" id="colCheck"></div>
+</div>
+</div>
+</div>
+<script>
+
+/** ========= Fetch with CORS fallbacks =========
+ * Google Sheets CSV (حتى Publish) غالبًا لا يرسل Access-Control-Allow-Origin
+ * فينتج عدم تحديث داخل المتصفح (خصوصًا إذا فتحت التقرير كملف محلي file://).
+ * هنا نجرّب: مباشر ثم Proxy (corsproxy.io ثم allorigins).
+ */
+async function fetchWithFallback(url){
+  // 1) Direct
+  try{
+    const r1 = await fetch(url, { cache: "no-store" });
+    if (r1.ok) return r1;
+  }catch(e){ /* ignore */ }
+
+  // 2) corsproxy.io
+  try{
+    const proxy2 = "https://corsproxy.io/?" + encodeURIComponent(url);
+    const r2 = await fetch(proxy2, { cache: "no-store" });
+    if (r2.ok) return r2;
+  }catch(e){ /* ignore */ }
+
+  // 3) allorigins raw
+  try{
+    const proxy3 = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
+    const r3 = await fetch(proxy3, { cache: "no-store" });
+    if (r3.ok) return r3;
+  }catch(e){ /* ignore */ }
+
+  throw new Error("فشل التحميل (CORS/صلاحيات/اتصال). افتح التقرير عبر http://localhost أو استخدم رفع CSV.");
+}
+
+
+const COLS = {
+  id: "رقم المعامله",
+  wo: "امر العمل",
+  assignDate: "تاريخ الاسناد",
+  project: "نوعية المشروع",
+  location: "الموقع",
+  workType: "نوع العمل",
+  execution: "التنفيذ",
+  action: "الاجراء",
+  actionHold: "سبب تعليق الإجراء",
+  est: "القيمة التقديرية",
+  act: "القيمة الفعلية للفاتورة",
+  paid: "القيمة المحصله",
+  rem: "المتبقى",
+  general: "الحالة العامة للمعاملة",
+  billType: "نوع المستخلص",
+
+  execSla: "SLA تنفيذي (يوم)",
+  execStatus: "الحالة التنفيذية",
+  execActual: "المدة الفعلية التنفيذية (يوم)",
+  execLate: "أيام تأخر التنفيذ",
+  execDue: "تاريخ استحقاق تنفيذي",
+  finSla: "SLA مالي (يوم)",
+  finStatus: "الحالة المالية",
+  finActual: "المدة الفعلية المالية (يوم)",
+  finLate: "عدد أيام التأخير المالي",
+  finStart: "تاريخ بداية مالي (دخول 155)",
+  finDue: "تاريخ استحقاق مالي",
+  transition: "مدة الانتقال للمالي (يوم)",
+};
+
+let RAW = [];
+let GLOBAL_VIEW = [];
+let EXEC_VIEW = [];
+let FIN_VIEW = [];
+
+let EXEC_QUICK = "all";
+let FIN_QUICK = "all";
+
+const $ = (id)=>document.getElementById(id);
+const nfInt = new Intl.NumberFormat("en-US", {maximumFractionDigits:0});
+const nf2 = new Intl.NumberFormat("en-US", {maximumFractionDigits:2});
+
+function normAr(v){ return String(v||"").trim().replace(/\s+/g,' '); }
+const EXEC_CLOSED_SET = new Set(["منجز","منجز متأخر","ملغي"]);
+const FIN_CLOSED_SET  = new Set(["مغلق","مغلق متأخر","ملغي"]);
+const EXEC_CANCEL = "ملغي";
+const FIN_CANCEL  = "ملغي";
+const FIN_LATE_OPEN_SET = new Set(["جزئي أولى - يلزم إقفاله إلى جزئي نهائي","متأخر"]);
+
+function asNumber(v){
+  if(v===null || v===undefined) return null;
+  let s = String(v).trim();
+  if(!s) return null;
+
+  // Normalize Arabic digits
+  s = s.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+
+  // Normalize Arabic separators: thousands "٬" and decimal "٫"
+  s = s.replace(/\u066C/g, ',').replace(/\u066B/g, '.').replace(/\s/g,'');
+
+  // Remove any currency/letters, keep digits and separators
+  s = s.replace(/[^\d,.\-]/g,'');
+  if(!s || s==='-') return null;
+
+  const hasComma = s.includes(',');
+  const hasDot = s.includes('.');
+
+  if(hasComma && hasDot){
+    s = s.replace(/,/g,''); // comma as thousands
+  } else if(hasComma && !hasDot){
+    const parts = s.split(',');
+    const looksThousands = parts.length>1 && parts.slice(1).every(p=>p.length===3);
+    s = looksThousands ? parts.join('') : parts.join('.');
+  } else if(!hasComma && hasDot){
+    if((s.match(/\./g)||[]).length>1){
+      const parts = s.split('.');
+      const looksThousands = parts.length>1 && parts.slice(1).every(p=>p.length===3);
+      if(looksThousands) s = parts.join('');
+    }
+  }
+
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+function parseDateAny(v){
+  if(!v) return null;
+  const s = String(v).trim();
+  if(!s) return null;
+  let d = new Date(s);
+  if(!isNaN(d)) return d;
+
+  const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})(?:\s+.*)?$/);
+  if(m){
+    let dd = Number(m[1]), mm = Number(m[2]), yy = Number(m[3]);
+    if(yy < 100) yy += 2000;
+    d = new Date(Date.UTC(yy, mm-1, dd));
+    if(!isNaN(d)) return d;
+  }
+  const m2 = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})(?:\s+.*)?$/);
+  if(m2){
+    const yy = Number(m2[1]), mm = Number(m2[2]), dd = Number(m2[3]);
+    d = new Date(Date.UTC(yy, mm-1, dd));
+    if(!isNaN(d)) return d;
+  }
+  return null;
+}
+
+function fmt(n){ return (n===null || n===undefined) ? "—" : nfInt.format(n); }
+function fmt2(n){ return (n===null || n===undefined) ? "—" : nf2.format(n); }
+function pct(n,d){ if(!d || d===0) return null; return (n/d)*100; }
+
+function escapeHtml(s){
+  return String(s||"").replace(/[&<>"']/g, m=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[m]));
+}
+
+function csvParse(text){
+  const rows = [];
+  let i=0, field="", row=[], inQuotes=false;
+  while(i < text.length){
+    const c = text[i];
+    if(inQuotes){
+      if(c === '"'){
+        if(text[i+1] === '"'){ field += '"'; i += 2; continue; }
+        inQuotes = false; i++; continue;
+      } else { field += c; i++; continue; }
+    } else {
+      if(c === '"'){ inQuotes = true; i++; continue; }
+      if(c === ','){ row.push(field); field=""; i++; continue; }
+      if(c === '\r'){ i++; continue; }
+      if(c === '\n'){ row.push(field); field=""; rows.push(row); row=[]; i++; continue; }
+      field += c; i++;
+    }
+  }
+  row.push(field); rows.push(row);
+  if(rows.length && rows[rows.length-1].length===1 && rows[rows.length-1][0].trim()==="") rows.pop();
+  const header = rows.shift() || [];
+  return rows.map(r=>{
+    const obj = {};
+    header.forEach((h,idx)=> obj[(h||"").trim()] = (r[idx] ?? "").trim());
+    return obj;
+  });
+}
+
+function uniq(arr){
+  return Array.from(new Set(arr.filter(v=>String(v||"").trim()!=="").map(v=>String(v).trim())))
+    .sort((a,b)=>a.localeCompare(b,'ar'));
+}
+
+function topNGroup(rows, col, n){
+  const map = new Map();
+  (rows||[]).forEach(r=>{
+    const k = String((r && r[col]) || "").trim() || "غير محدد";
+    map.set(k, (map.get(k)||0) + 1);
+  });
+  return Array.from(map.entries())
+    .sort((a,b)=> b[1]-a[1] || a[0].localeCompare(b[0],'ar'))
+    .slice(0, n || 8);
+}
+
+function setOptions(selectEl, values){
+  const first = selectEl.options[0];
+  selectEl.innerHTML=""; selectEl.appendChild(first);
+  values.forEach(v=>{
+    const o=document.createElement("option"); o.value=v; o.textContent=v; selectEl.appendChild(o);
+  });
+}
+
+function setOptionsPreserve(selectEl, values){
+  const prev = selectEl.value;
+  setOptions(selectEl, values);
+  // Restore previous selection if still available
+  if(prev && Array.from(selectEl.options).some(o=>o.value===prev)){
+    selectEl.value = prev;
+  }
+}
+
+function isClosed(general){
+  const s = String(general||"");
+  return /مغلق|مقفول|منتهي|مكتمل/i.test(s);
+}
+function isLateExec(r){
+  const n = asNumber(r[COLS.execLate]);
+  if(n !== null && n > 0) return true;
+  return /متأخر/i.test(String(r[COLS.execStatus]||""));
+}
+function isLateFin(r){
+  const n = asNumber(r[COLS.finLate]);
+  if(n !== null && n > 0) return true;
+  return /متأخر/i.test(String(r[COLS.finStatus]||""));
+}
+
+function daysDiff(a,b){
+  // returns (a-b) in days
+  if(!a || !b) return null;
+  return (a.getTime() - b.getTime()) / 86400000;
+}
+
+function isNearExecSLA(r, thresholdDays){
+  thresholdDays = Number(thresholdDays ?? 5);
+  if(!Number.isFinite(thresholdDays)) thresholdDays = 5;
+  if(isCanceled(r)) return false;
+  // not near if already closed
+  if(EXEC_CLOSED_SET.has(normAr(r[COLS.execStatus]))) return false;
+
+  const due = parseDateAny(r[COLS.execDue]);
+  const now = new Date();
+  if(due){
+    const rem = daysDiff(due, now);
+    return rem !== null && rem >= 0 && rem <= thresholdDays;
+  }
+
+  // fallback: remaining = SLA - actual (if available)
+  const sla = asNumber(r[COLS.execSla]);
+  const actual = asNumber(r[COLS.execActual]);
+  if(sla !== null && actual !== null){
+    const rem = sla - actual;
+    return rem >= 0 && rem <= thresholdDays;
+  }
+
+  return false;
+}
+
+function isNearFinSLA(r, thresholdDays){
+  thresholdDays = Number(thresholdDays ?? 5);
+  if(!Number.isFinite(thresholdDays)) thresholdDays = 5;
+  if(isCanceled(r)) return false;
+  if(FIN_CLOSED_SET.has(normAr(r[COLS.finStatus]))) return false;
+
+  const due = parseDateAny(r[COLS.finDue]);
+  const now = new Date();
+  if(due){
+    const rem = daysDiff(due, now);
+    return rem !== null && rem >= 0 && rem <= thresholdDays;
+  }
+
+  const sla = asNumber(r[COLS.finSla]);
+  const actual = asNumber(r[COLS.finActual]);
+  if(sla !== null && actual !== null){
+    const rem = sla - actual;
+    return rem >= 0 && rem <= thresholdDays;
+  }
+
+  return false;
+}
+
+function isCanceled(r){
+  const ex = normAr(r[COLS.execStatus]);
+  const fi = normAr(r[COLS.finStatus]);
+  return ex===EXEC_CANCEL || fi===FIN_CANCEL;
+}
+function isNotExecuted(r){
+  const ex = normAr(r[COLS.execution]);
+  // Treat anything not exactly "منفذ" as غير منفذ (includes blank/غير منفذ)
+  return ex !== "منفذ";
+}
+function isLateExecOpenOnly(r){
+  // Late but NOT completed, and NOT canceled
+  if(isCanceled(r)) return false;
+  if(EXEC_CLOSED_SET.has(normAr(r[COLS.execStatus]))) return false;
+  if(!isNotExecuted(r)) return false;
+  const n = asNumber(r[COLS.execLate]);
+  if(n !== null && n > 0) return true;
+  return /متأخر/i.test(String(r[COLS.execStatus]||""));
+}
+function isLateFinOpenOnly(r){
+  // Only these financial statuses (as requested), and NOT canceled
+  if(isCanceled(r)) return false;
+  const st = normAr(r[COLS.finStatus]);
+  return FIN_LATE_OPEN_SET.has(st);
+}
+
+function sumCol(rows, col){
+  let s=0;
+  rows.forEach(r=>{ const n=asNumber(r[col]); if(n!==null) s+=n; });
+  return s;
+}
+function avgCol(rows, col){
+  let s=0,c=0;
+  rows.forEach(r=>{ const n=asNumber(r[col]); if(n!==null){ s+=n; c++; } });
+  return c ? (s/c) : null;
+}
+
+function setStatus(ok, text){
+  $("statusPill").innerHTML = `<span class="dot ${ok? "ok":"no"}"></span><span>${escapeHtml(text)}</span>`;
+}
+
+function computeDateRange(rows){
+  const dates = (rows||[]).map(r=>parseDateAny(r[COLS.assignDate])).filter(Boolean).sort((a,b)=>a-b);
+  if(!dates.length) return "—";
+  const min=dates[0], max=dates[dates.length-1];
+  const fmtD = (d)=> d.toLocaleDateString('en-GB', {year:'numeric',month:'2-digit',day:'2-digit'});
+  return `${fmtD(min)}  →  ${fmtD(max)}`;
+}
+
+
+
+function renderSummary(rows){
+  rows = rows || [];
+  const totalAll = rows.length;
+
+  const isExecClosed = (r)=> {
+    const v = normAr(r[COLS.execStatus]);
+    return EXEC_CLOSED_SET.has(v);
+  };
+  const isFinClosed  = (r)=> {
+    const v = normAr(r[COLS.finStatus]);
+    return FIN_CLOSED_SET.has(v);
+  };
+
+  const canceled = rows.filter(r=>isCanceled(r)).length;
+
+  // For Closed/Open KPIs, exclude canceled so it doesn't distort the picture
+  const rowsNoCancel = rows.filter(r=>!isCanceled(r));
+  const total = rowsNoCancel.length;
+
+  // Closed (Exec+Fin): both closed
+  const closedBoth = rowsNoCancel.filter(r=> isExecClosed(r) && isFinClosed(r)).length;
+
+  // Open (Exec+Fin): NOT fully closed (includes: Exec closed + Fin open, Exec open + Fin closed, both open)
+  const openBoth = total - closedBoth;
+
+  $("kTotal").textContent = fmt(totalAll);
+  $("kClosedBoth").textContent = fmt(closedBoth);
+  $("kOpenBoth").textContent = fmt(openBoth);
+  $("kCanceled").textContent = fmt(canceled);
+
+  $("kClosedBothPct").textContent = total ? `${fmt2(pct(closedBoth,total))}%` : "—";
+  $("kOpenBothPct").textContent   = total ? `${fmt2(pct(openBoth,total))}%` : "—";
+  $("kCanceledPct").textContent   = totalAll ? `${fmt2(pct(canceled,totalAll))}%` : "—";
+
+  const est = sumCol(rows, COLS.est);
+  const act = sumCol(rows, COLS.act);
+  const paid = sumCol(rows, COLS.paid);
+  const rem = sumCol(rows, COLS.rem);
+
+  $("kEst").textContent = fmt(est);
+  $("kAct").textContent = fmt(act);
+  $("kPaid").textContent = fmt(paid);
+  $("kRem").textContent = fmt(rem);
+
+  const collect = act ? pct(paid, act) : null;
+  $("kCollectPct").textContent = collect===null ? "—" : `نسبة التحصيل: ${fmt2(collect)}%`;
+}
+
+
+
+
+function renderSLA(rows){
+  rows = rows || [];
+  const execRows = rows.filter(r=> (asNumber(r[COLS.execActual])!==null) || String(r[COLS.execStatus]||"").trim()!=="");
+  const execOnTime = execRows.filter(r=>{
+    const late = asNumber(r[COLS.execLate]);
+    if(late!==null) return late<=0;
+    return !/متأخر/i.test(String(r[COLS.execStatus]||""));
+  }).length;
+  const execPct = execRows.length ? pct(execOnTime, execRows.length) : null;
+  $("execSlaPct").textContent = execPct===null ? "—" : `${fmt2(execPct)}%`;
+  $("execSlaBar").style.width = execPct===null ? "0%" : `${Math.max(0,Math.min(100,execPct))}%`;
+  $("execAvg").textContent = fmt2(avgCol(rows, COLS.execActual));
+  $("execLateAvg").textContent = fmt2(avgCol(rows, COLS.execLate));
+
+  const finRows = rows.filter(r=> (asNumber(r[COLS.finActual])!==null) || String(r[COLS.finStatus]||"").trim()!=="");
+  const finOnTime = finRows.filter(r=>{
+    const late = asNumber(r[COLS.finLate]);
+    if(late!==null) return late<=0;
+    return !/متأخر/i.test(String(r[COLS.finStatus]||""));
+  }).length;
+  const finPct = finRows.length ? pct(finOnTime, finRows.length) : null;
+  $("finSlaPct").textContent = finPct===null ? "—" : `${fmt2(finPct)}%`;
+  $("finSlaBar").style.width = finPct===null ? "0%" : `${Math.max(0,Math.min(100,finPct))}%`;
+  $("finAvg").textContent = fmt2(avgCol(rows, COLS.finActual));
+  $("finLateAvg").textContent = fmt2(avgCol(rows, COLS.finLate));
+}
+
+
+function renderBottleneck(rows){
+  rows = rows || [];
+  const data = rows.filter(r=>!isCanceled(r));
+
+  const delayed = [];
+  data.forEach(r=>{
+    const dExec = Math.max(0, asNumber(r[COLS.execLate]) || 0);
+    const dTrans = Math.max(0, asNumber(r[COLS.transition]) || 0);
+
+    let dFin = Math.max(0, asNumber(r[COLS.finLate]) || 0);
+    const finSt = normAr(r[COLS.finStatus]);
+    if(dFin===0 && FIN_LATE_OPEN_SET.has(finSt)) dFin = 1;
+
+    const mx = Math.max(dExec, dTrans, dFin);
+    if(mx>0){
+      delayed.push({dExec, dTrans, dFin, mx});
+    }
+  });
+
+  const n = delayed.length;
+  $("bnDelayedCount").textContent = fmt(n);
+
+  const avgPos = (key)=>{
+    let s=0,c=0;
+    delayed.forEach(o=>{ if(o[key]>0){ s+=o[key]; c++; } });
+    return c? (s/c) : null;
+  };
+
+  $("bnExecDays").textContent  = fmt2(avgPos("dExec"));
+  $("bnTransDays").textContent = fmt2(avgPos("dTrans"));
+  $("bnFinDays").textContent   = fmt2(avgPos("dFin"));
+
+  if(!n){
+    $("bnPctExec").textContent="—"; $("bnPctTrans").textContent="—"; $("bnPctFin").textContent="—";
+    $("bnBarExec").style.width="0%"; $("bnBarTrans").style.width="0%"; $("bnBarFin").style.width="0%";
+    $("bnInsight").textContent = "لا توجد معاملات متأخرة ضمن فلاتر التقرير.";
+    return;
+  }
+
+  let cExec=0, cTrans=0, cFin=0;
+  delayed.forEach(o=>{
+    if(o.mx === o.dTrans && o.mx >= o.dExec && o.mx >= o.dFin) cTrans++;
+    else if(o.mx === o.dExec && o.mx >= o.dTrans && o.mx >= o.dFin) cExec++;
+    else cFin++;
+  });
+
+  const pExec = pct(cExec,n), pTrans = pct(cTrans,n), pFin = pct(cFin,n);
+
+  $("bnPctExec").textContent  = `${fmt2(pExec)}%`;
+  $("bnPctTrans").textContent = `${fmt2(pTrans)}%`;
+  $("bnPctFin").textContent   = `${fmt2(pFin)}%`;
+
+  $("bnBarExec").style.width  = `${Math.max(0,Math.min(100,pExec))}%`;
+  $("bnBarTrans").style.width = `${Math.max(0,Math.min(100,pTrans))}%`;
+  $("bnBarFin").style.width   = `${Math.max(0,Math.min(100,pFin))}%`;
+
+  const maxP = Math.max(pExec,pTrans,pFin);
+  let head = "مصدر الاختناق الغالب: ";
+  let tail = "";
+  if(maxP === pTrans){
+    head += `مرحلة الانتقال للمالي (${fmt2(pTrans)}%)`;
+    tail = "يشير ذلك لوجود فجوة إجرائية بين اكتمال التنفيذ وبدء المعالجة المالية.";
+  } else if(maxP === pExec){
+    head += `المسار التنفيذي (${fmt2(pExec)}%)`;
+    tail = "يشير ذلك إلى تركّز التأخير في مرحلة التنفيذ قبل انتقال المعاملة للمالي.";
+  } else {
+    head += `المسار المالي (${fmt2(pFin)}%)`;
+    tail = "يشير ذلك إلى تركّز التأخير في مرحلة الإقفال/المعالجة المالية.";
+  }
+  $("bnInsight").textContent = head + " — " + tail;
+}
+
+function renderGroupBox(targetId, col, rows){
+  rows = rows || [];
+  const items = topNGroup(rows, col, 8);
+  const total = rows.length || 1;
+  const html = items.map(([k,c])=>{
+    const p = pct(c,total);
+    return `
+      <div class="mini">
+        <div>
+          <div class="t">${escapeHtml(k)}</div>
+          <div class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>
+        </div>
+        <div class="n"><span class="num">${fmt(c)}</span><div class="muted num">${fmt2(p)}%</div></div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById(targetId).innerHTML = html || `<div class="muted">لا توجد بيانات.</div>`;
+}
+
+function severityExecStatus(st){
+  st = String(st||"");
+  if(/متأخر/i.test(st)) return 3;
+  if(/معل|تعليق|موقوف/i.test(st)) return 2;
+  if(/قيد/i.test(st)) return 1;
+  return 0;
+}
+function severityFinStatus(st){
+  st = String(st||"");
+  if(/متأخر/i.test(st)) return 3;
+  if(/قيد|معلق|تعليق/i.test(st)) return 1;
+  if(/مغلق|مكتمل|منتهي/i.test(st)) return 0;
+  return 1;
+}
+
+function limitFromSelect(id, total){
+  const v = $(id).value;
+  if(v === "all") return total;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : Math.min(5,total);
+}
+
+function buildExecView(){
+  const st = $("exStatus").value;
+  const loc = $("exLocation").value;
+  const proj = $("exProject").value;
+  const dmin = asNumber($("exDelayMin").value);
+  const dmax = asNumber($("exDelayMax").value);
+  const q = $("exQ").value.trim();
+
+    const base = GLOBAL_VIEW.filter(r=>{
+    if(st && String(r[COLS.execStatus]||"") !== st) return false;
+    if(loc && String(r[COLS.location]||"") !== loc) return false;
+    if(proj && String(r[COLS.project]||"") !== proj) return false;
+
+    const dl = asNumber(r[COLS.execLate]) || 0;
+    if(dmin!==null && dl < dmin) return false;
+    if(dmax!==null && dl > dmax) return false;
+
+    if(q){
+      const id = String(r[COLS.id]||"");
+      const wo = String(r[COLS.wo]||"");
+      const ex = String(r[COLS.execution]||"");
+      const wt = String(r[COLS.workType]||"");
+      if(!(id.includes(q) || wo.includes(q) || ex.includes(q) || wt.includes(q))) return false;
+    }
+    return true;
+  });
+
+  // Table KPIs (Option B: report global filters + table filters)
+  const execDone = base.filter(r=>EXEC_CLOSED_SET.has(normAr(r[COLS.execStatus]))).length;
+  const execOpen = base.length - execDone;
+  const execLate = base.filter(r => isLateExecOpenOnly(r)).length;
+  const execNear = base.filter(r=>isNearExecSLA(r,5)).length;
+
+  $("execKTotal").textContent = fmt(base.length);
+  $("execKDone").textContent  = fmt(execDone);
+  $("execKOpen").textContent  = fmt(execOpen);
+  $("execKLate").textContent  = fmt(execLate);
+  $("execKNear").textContent  = fmt(execNear);
+  setKpiActive("exec", EXEC_QUICK);
+
+  // Quick filter via KPI buttons
+  EXEC_VIEW = base.filter(r=>{
+    if(EXEC_QUICK === "done") return EXEC_CLOSED_SET.has(normAr(r[COLS.execStatus]));
+    if(EXEC_QUICK === "open") return !EXEC_CLOSED_SET.has(normAr(r[COLS.execStatus]));
+    if(EXEC_QUICK === "late") return isLateExecOpenOnly(r);
+    if(EXEC_QUICK === "near") return isNearExecSLA(r,5);
+    return true;
+  });
+
+  EXEC_VIEW.sort((a,b)=>{
+    const la = asNumber(a[COLS.execLate])||0, lb = asNumber(b[COLS.execLate])||0;
+    if(lb!==la) return lb-la;
+    const sa = severityExecStatus(a[COLS.execStatus]), sb = severityExecStatus(b[COLS.execStatus]);
+    if(sb!==sa) return sb-sa;
+    const da = parseDateAny(a[COLS.assignDate]); const db = parseDateAny(b[COLS.assignDate]);
+    return (db?db.getTime():0) - (da?da.getTime():0);
+  });
+}
+
+function renderExecTable(){
+  const tbody = $("execTbody");
+  const total = EXEC_VIEW.length;
+  const limit = limitFromSelect("exLimit", total);
+  const shown = EXEC_VIEW.slice(0, limit);
+
+  $("execInfo").textContent = total ? `عدد المعاملات ضمن فلتر التنفيذي: ${nfInt.format(total)} (المعروض: ${nfInt.format(Math.min(limit,total))})` : `لا توجد نتائج ضمن فلاتر التنفيذي.`;
+
+  if(!total){
+    tbody.innerHTML = `<tr><td colspan="10" class="muted">لا توجد نتائج ضمن فلاتر التنفيذي.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = shown.map(r=>`
+    <tr>
+      <td class="num nowrap">${escapeHtml(r[COLS.id])}</td>
+      <td class="num nowrap">${escapeHtml(r[COLS.wo])}</td>
+      <td>${escapeHtml(r[COLS.execution])}</td>
+      <td class="num nowrap">${escapeHtml(r[COLS.assignDate])}</td>
+      <td>${escapeHtml(r[COLS.execStatus])}</td>
+      <td class="num nowrap">${fmt2(asNumber(r[COLS.execLate]))}</td>
+      <td>${escapeHtml(r[COLS.action])}</td>
+      <td>${escapeHtml(r[COLS.actionHold])}</td>
+      <td>${escapeHtml(r[COLS.location])}</td>
+      <td>${escapeHtml(r[COLS.project])}</td>
+    </tr>
+  `).join("");
+
+  if(limit < total){
+    tbody.innerHTML += `<tr><td colspan="10" class="muted">… يوجد المزيد. غيّر خيار الإظهار إلى "إظهار الكل" لعرض جميع النتائج.</td></tr>`;
+  }
+}
+
+function buildFinView(){
+  const st = $("fiStatus").value;
+  const loc = $("fiLocation").value;
+  const proj = $("fiProject").value;
+  const dmin = asNumber($("fiDelayMin").value);
+  const dmax = asNumber($("fiDelayMax").value);
+  const q = $("fiQ").value.trim();
+
+    const base = GLOBAL_VIEW.filter(r=>{
+    if(st && String(r[COLS.finStatus]||"") !== st) return false;
+    if(loc && String(r[COLS.location]||"") !== loc) return false;
+    if(proj && String(r[COLS.project]||"") !== proj) return false;
+
+    const dl = asNumber(r[COLS.finLate]) || 0;
+    if(dmin!==null && dl < dmin) return false;
+    if(dmax!==null && dl > dmax) return false;
+
+    if(q){
+      const id = String(r[COLS.id]||"");
+      const wo = String(r[COLS.wo]||"");
+      if(!(id.includes(q) || wo.includes(q))) return false;
+    }
+    return true;
+  });
+
+  const finDone = base.filter(r=>FIN_CLOSED_SET.has(normAr(r[COLS.finStatus]))).length;
+  const finWait155 = base.filter(r=>{
+    const exDone = ["منجز","منجز متأخر"].includes(normAr(r[COLS.execStatus]));
+    const finStart = String(r[COLS.finStart]||"").trim();
+    const finSt = normAr(r[COLS.finStatus]);
+    return exDone && !finStart && (finSt==="بانتظار دخول 155" || finSt.includes("155"));
+  }).length;
+
+  // المفتوح المالي (يستثني بانتظار 155 حتى لا يتداخل)
+  const finOpen = base.filter(r=>{
+    if(FIN_CLOSED_SET.has(normAr(r[COLS.finStatus]))) return false;
+    const exDone = ["منجز","منجز متأخر"].includes(normAr(r[COLS.execStatus]));
+    const finStart = String(r[COLS.finStart]||"").trim();
+    const finSt = normAr(r[COLS.finStatus]);
+    const isWait155 = exDone && !finStart && (finSt==="بانتظار دخول 155" || finSt.includes("155"));
+    return !isWait155;
+  }).length;
+
+  const finLate = base.filter(r=>isLateFinOpenOnly(r)).length;
+  const finNear = base.filter(r=>isNearFinSLA(r,5)).length;
+
+  $("finKTotal").textContent = fmt(base.length);
+  $("finKDone").textContent  = fmt(finDone);
+  $("finKOpen").textContent  = fmt(finOpen);
+  $("finKLate").textContent  = fmt(finLate);
+  $("finKWait155").textContent = fmt(finWait155);
+  $("finKNear").textContent = fmt(finNear);
+  setKpiActive("fin", FIN_QUICK);
+
+  FIN_VIEW = base.filter(r=>{
+    if(FIN_QUICK === "done") return FIN_CLOSED_SET.has(normAr(r[COLS.finStatus]));
+    if(FIN_QUICK === "open") return !FIN_CLOSED_SET.has(normAr(r[COLS.finStatus]));
+    if(FIN_QUICK === "late") return isLateFinOpenOnly(r);
+    if(FIN_QUICK === "near") return isNearFinSLA(r,5);    if(FIN_QUICK === "wait155"){
+      const exDone = ["منجز","منجز متأخر"].includes(normAr(r[COLS.execStatus]));
+      const finStart = String(r[COLS.finStart]||"").trim();
+      const finSt = normAr(r[COLS.finStatus]);
+      return exDone && !finStart && (finSt==="بانتظار دخول 155" || finSt.includes("155"));
+    }
+    return true;
+  });
+
+  FIN_VIEW.sort((a,b)=>{
+    const la = asNumber(a[COLS.finLate])||0, lb = asNumber(b[COLS.finLate])||0;
+    if(lb!==la) return lb-la;
+    const sa = severityFinStatus(a[COLS.finStatus]), sb = severityFinStatus(b[COLS.finStatus]);
+    if(sb!==sa) return sb-sa;
+    const da = parseDateAny(a[COLS.finStart]); const db = parseDateAny(b[COLS.finStart]);
+    return (db?db.getTime():0) - (da?da.getTime():0);
+  });
+}
+
+function renderFinTable(){
+  const tbody = $("finTbody");
+  const total = FIN_VIEW.length;
+  const limit = limitFromSelect("fiLimit", total);
+  const shown = FIN_VIEW.slice(0, limit);
+
+  $("finInfo").textContent = total ? `عدد المعاملات ضمن فلتر المالي: ${nfInt.format(total)} (المعروض: ${nfInt.format(Math.min(limit,total))})` : `لا توجد نتائج ضمن فلاتر المالي.`;
+
+  if(!total){
+    tbody.innerHTML = `<tr><td colspan="9" class="muted">لا توجد نتائج ضمن فلاتر المالي.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = shown.map(r=>`
+    <tr>
+      <td class="num nowrap">${escapeHtml(r[COLS.id])}</td>
+      <td class="num nowrap">${escapeHtml(r[COLS.wo])}</td>
+      <td>${escapeHtml(r[COLS.finStatus])}</td>
+      <td class="num nowrap">${fmt2(asNumber(r[COLS.finLate]))}</td>
+      <td>${escapeHtml(r[COLS.action])}</td>
+      <td>${escapeHtml(r[COLS.actionHold])}</td>
+      <td class="num nowrap">${escapeHtml(r[COLS.finStart])}</td>
+      <td>${escapeHtml(r[COLS.location])}</td>
+      <td>${escapeHtml(r[COLS.project])}</td>
+    </tr>
+  `).join("");
+
+  if(limit < total){
+    tbody.innerHTML += `<tr><td colspan="9" class="muted">… يوجد المزيد. غيّر خيار الإظهار إلى "إظهار الكل" لعرض جميع النتائج.</td></tr>`;
+  }
+}
+
+function renderFileInfo(){
+  const now = new Date();
+  $("meta").textContent = `تم توليد التقرير داخل المتصفح — ${now.toLocaleString('en-GB')}`;
+  const required = Object.values(COLS);
+  const missing = required.filter(c=> !(RAW.length && Object.prototype.hasOwnProperty.call(RAW[0], c)));
+  $("colCheck").innerHTML = missing.length
+    ? `⚠️ ملاحظة: بعض الأعمدة غير موجودة أو مختلفة بالاسم: <span class="num">${missing.join("، ")}</span>`
+    : `✅ تم التعرف على الأعمدة المطلوبة بنجاح.`;
+}
+
+
+function applyGlobalFilters(){
+  const gGeneral = $("gGeneral").value;
+  const gExec = $("gExec").value;
+  const gFin = $("gFin").value;
+  const gLoc = $("gLocation").value;
+  const gProj = $("gProject").value;
+  const gBill = $("gBillType").value;
+  const gQ = $("gQ").value.trim();
+
+  const fromD = parseDateAny($("gFrom").value);
+  const toD = parseDateAny($("gTo").value);
+
+  GLOBAL_VIEW = RAW.filter(r=>{
+    if(gGeneral && String(r[COLS.general]||"") !== gGeneral) return false;
+    if(gExec && String(r[COLS.execStatus]||"") !== gExec) return false;
+    if(gFin && String(r[COLS.finStatus]||"") !== gFin) return false;
+    if(gLoc && String(r[COLS.location]||"") !== gLoc) return false;
+    if(gProj && String(r[COLS.project]||"") !== gProj) return false;
+    if(gBill && String(r[COLS.billType]||"") !== gBill) return false;
+
+    const d = parseDateAny(r[COLS.assignDate]);
+    if((fromD || toD) && !d) return false; // إذا تم تحديد نطاق تاريخ، نستبعد السجلات بدون تاريخ صالح
+    if(fromD && d < fromD) return false;
+    if(toD && d > toD) return false;
+
+    if(gQ){
+      const id = String(r[COLS.id]||"");
+      const wo = String(r[COLS.wo]||"");
+      if(!(id.includes(gQ) || wo.includes(gQ))) return false;
+    }
+    return true;
+  });
+
+  const dr = computeDateRange(GLOBAL_VIEW);
+  $("dateRange").textContent = dr;
+  $("dateRangePrint").textContent = dr;
+
+  $("gInfo").textContent = `عدد المعاملات بعد فلاتر التقرير: ${nfInt.format(GLOBAL_VIEW.length)} من أصل ${nfInt.format(RAW.length)}`;
+}
+
+
+
+function alignTableCells(){
+  // Keep simple: rely on CSS classes; only add .num when cell is pure number
+  document.querySelectorAll("table").forEach(t=>{
+    t.querySelectorAll("tbody tr").forEach(r=>{
+      r.querySelectorAll("td").forEach(c=>{
+        const v = c.textContent.trim();
+        if(v && v.match(/^[0-9,.\-]+$/)) c.classList.add("num");
+      });
+    });
+  });
+}
+
+function refreshAll(){
+  applyGlobalFilters();
+  renderSummary(GLOBAL_VIEW);
+  renderSLA(GLOBAL_VIEW);
+  renderBottleneck(GLOBAL_VIEW);
+  renderGroupBox("byProject", COLS.project, GLOBAL_VIEW);
+  renderGroupBox("byLocation", COLS.location, GLOBAL_VIEW);
+  renderGroupBox("byWorkType", COLS.workType, GLOBAL_VIEW);
+
+  // Always render tables even if filter option-building fails
+  refreshTables();
+  try { setupFilters(); } catch(e) { console.error(e); }
+}
+
+function refreshTables(){
+  buildExecView(); renderExecTable();
+  buildFinView();  renderFinTable();
+  try{ alignTableCells(); }catch(e){}
+}
+
+
+let GLOBAL_FILTERS_READY = false;
+
+function setupGlobalFilterOptions(){
+  // Global filters options from full RAW (run once after CSV load)
+  setOptions($("gGeneral"), uniq(RAW.map(r=>r[COLS.general])));
+  setOptions($("gExec"), uniq(RAW.map(r=>r[COLS.execStatus])));
+  setOptions($("gFin"), uniq(RAW.map(r=>r[COLS.finStatus])));
+  setOptions($("gLocation"), uniq(RAW.map(r=>r[COLS.location])));
+  setOptions($("gProject"), uniq(RAW.map(r=>r[COLS.project])));
+  setOptions($("gBillType"), uniq(RAW.map(r=>r[COLS.billType])));
+  GLOBAL_FILTERS_READY = true;
+}
+
+function setupTableFilterOptions(){
+  // Table filters options should follow current GLOBAL_VIEW (preserve user selections)
+  setOptionsPreserve($("exStatus"), uniq(GLOBAL_VIEW.map(r=>r[COLS.execStatus])));
+  setOptionsPreserve($("exLocation"), uniq(GLOBAL_VIEW.map(r=>r[COLS.location])));
+  setOptionsPreserve($("exProject"), uniq(GLOBAL_VIEW.map(r=>r[COLS.project])));
+
+  setOptionsPreserve($("fiStatus"), uniq(GLOBAL_VIEW.map(r=>r[COLS.finStatus])));
+  setOptionsPreserve($("fiLocation"), uniq(GLOBAL_VIEW.map(r=>r[COLS.location])));
+  setOptionsPreserve($("fiProject"), uniq(GLOBAL_VIEW.map(r=>r[COLS.project])));
+}
+
+let isBound = false;
+
+let __BOUND__ = false;
+
+function setKpiActive(prefix, mode){
+  const map = {all:"All", done:"Done", open:"Open", late:"Late", wait155:"Wait155", near:"Near"};
+  Object.keys(map).forEach(k=>{
+    const el = document.getElementById(`${prefix}Kpi${map[k]}`);
+    if(el) el.classList.toggle("active", k===mode);
+  });
+}
+
+function bind(){
+  if(__BOUND__) return;
+  __BOUND__ = true;
+  if(isBound) return;
+  isBound = true;
+  
+  // Global filters -> refresh everything
+  ["gGeneral","gExec","gFin","gLocation","gProject","gBillType","gFrom","gTo","gQ"].forEach(id=>{
+    $(id).addEventListener("input", refreshAll);
+    $(id).addEventListener("change", refreshAll);
+  });
+
+  // Table-only filters -> refresh tables only (faster + avoids side effects)
+  ["exStatus","exLocation","exProject","exDelayMin","exDelayMax","exQ","exLimit",
+   "fiStatus","fiLocation","fiProject","fiDelayMin","fiDelayMax","fiQ","fiLimit"
+  ].forEach(id=>{
+    $(id).addEventListener("input", refreshTables);
+    $(id).addEventListener("change", refreshTables);
+  });
+  // KPI quick filters (click to filter table)
+  ["execKpiAll","execKpiDone","execKpiOpen","execKpiLate","execKpiNear"].forEach(id=>{
+    const el = $(id);
+    if(!el) return;
+    el.addEventListener("click", ()=>{
+      EXEC_QUICK = el.dataset.mode || "all";
+      refreshTables();
+    });
+  });
+  ["finKpiAll","finKpiDone","finKpiOpen","finKpiLate","finKpiWait155","finKpiNear"].forEach(id=>{
+    const el = $(id);
+    if(!el) return;
+    el.addEventListener("click", ()=>{
+      FIN_QUICK = el.dataset.mode || "all";
+      refreshTables();
+    });
+  });
+
+$("exReset").addEventListener("click", ()=>{
+    $("exStatus").value=""; $("exLocation").value=""; $("exProject").value="";
+    $("exDelayMin").value=""; $("exDelayMax").value=""; $("exQ").value=""; $("exLimit").value="5";
+    EXEC_QUICK="all";
+    refreshAll();
+  });
+  $("fiReset").addEventListener("click", ()=>{
+    $("fiStatus").value=""; $("fiLocation").value=""; $("fiProject").value="";
+    $("fiDelayMin").value=""; $("fiDelayMax").value=""; $("fiQ").value=""; $("fiLimit").value="5";
+    FIN_QUICK="all";
+    refreshAll();
+  });
+
+  $("gReset").addEventListener("click", ()=>{
+    $("gGeneral").value=""; $("gExec").value=""; $("gFin").value="";
+    $("gLocation").value=""; $("gProject").value=""; $("gBillType").value="";
+    $("gFrom").value=""; $("gTo").value=""; $("gQ").value="";
+    EXEC_QUICK="all"; FIN_QUICK="all";
+    refreshAll();
+  });
+  $("gPrint").addEventListener("click", ()=>preparePrint());
+
+  $("printBtn").addEventListener("click", ()=>preparePrint());
+
+  // Google Sheet buttons
+  const gsRefreshBtn = $("gsRefreshBtn");
+  const gsAutoBtn = $("gsAutoBtn");
+  const gsInterval = $("gsInterval");
+  const gsUrl = $("gsUrl");
+
+  if(gsUrl){
+    gsUrl.addEventListener("change", ()=>{
+      const v = gsUrl.value.trim();
+      if(v) localStorage.setItem("GS_CSV_URL", v);
+    });
+  }
+  if(gsRefreshBtn){
+    gsRefreshBtn.addEventListener("click", async ()=>{
+      // Manual refresh from Google Sheet (keeps your current filters)
+      await loadFromGoogleSheet({silent:false, resetFilters:false});
+    });
+  }
+  if(gsAutoBtn){
+    gsAutoBtn.addEventListener("click", ()=>{
+      setGsAuto(!GS_AUTO_TIMER);
+    });
+  }
+  if(gsInterval){
+    gsInterval.addEventListener("change", ()=>{
+      if(GS_AUTO_TIMER){
+        setGsAuto(true); // restart with new interval
+      }
+    });
+  }
+}
+
+
+// --- Print: ensure full tables (show ALL rows) in PDF, then restore UI limits ---
+let __PRINT_STATE__ = null;
+
+function preparePrint(){
+  try{
+    // Store current limits + quick modes
+    __PRINT_STATE__ = {
+      exLimit: $("exLimit") ? $("exLimit").value : "5",
+      fiLimit: $("fiLimit") ? $("fiLimit").value : "5",
+      execQuick: EXEC_QUICK,
+      finQuick: FIN_QUICK
+    };
+
+    // Force show all rows for printing
+    if($("exLimit")) $("exLimit").value = "all";
+    if($("fiLimit")) $("fiLimit").value = "all";
+
+    // Keep quick filters as-is (or force all if you prefer)
+    // EXEC_QUICK="all"; FIN_QUICK="all";
+
+    refreshTables();
+    alignTableCells();
+
+    // Print after a tiny delay so layout updates are applied
+    setTimeout(()=>window.print(), 60);
+  } catch(e){
+    console.error(e);
+    window.print();
+  }
+}
+
+window.addEventListener("afterprint", ()=>{
+  if(!__PRINT_STATE__) return;
+  try{
+    if($("exLimit")) $("exLimit").value = __PRINT_STATE__.exLimit;
+    if($("fiLimit")) $("fiLimit").value = __PRINT_STATE__.fiLimit;
+    EXEC_QUICK = __PRINT_STATE__.execQuick || "all";
+    FIN_QUICK  = __PRINT_STATE__.finQuick  || "all";
+    __PRINT_STATE__ = null;
+    refreshTables();
+    alignTableCells();
+  } catch(e){
+    console.error(e);
+  }
+});
+
+$("csvFile").addEventListener("change", async (e)=>{
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+
+  const text = await f.text();
+  applyLoadedText(text, f.name, true);
+});
+
+function _today0(){
+  const t = new Date();
+  t.setHours(0,0,0,0);
+  return t;
+}
+function _daysDiff(a,b){
+  // a,b: Date
+  const ms = (a.getTime() - b.getTime());
+  return Math.floor(ms / (1000*60*60*24));
+}
+
+function isNearExecSLA(r, days=5){
+  if(isCanceled(r)) return false;
+  if(EXEC_CLOSED_SET.has(normAr(r[COLS.execStatus]))) return false;
+
+  // Prefer due-date logic (works for open items)
+  const due = parseDateAny(r[COLS.execDue] || r["تاريخ استحقاق تنفيذي"]);
+  if(due){
+    const remain = _daysDiff(due, _today0());
+    return remain >= 0 && remain <= days && !/متأخر/i.test(String(r[COLS.execStatus]||""));
+  }
+
+  // Fallback to SLA - actual
+  const sla = asNumber(r[COLS.execSla]);
+  const act = asNumber(r[COLS.execActual]);
+  if(sla===null || act===null) return false;
+  const remain = sla - act;
+  return remain >= 0 && remain <= days;
+}
+
+function isNearFinSLA(r, days=5){
+  if(isCanceled(r)) return false;
+  if(FIN_CLOSED_SET.has(normAr(r[COLS.finStatus]))) return false;
+
+  const due = parseDateAny(r[COLS.finDue] || r["تاريخ استحقاق مالي"]);
+  if(due){
+    const remain = _daysDiff(due, _today0());
+    return remain >= 0 && remain <= days && !/متأخر/i.test(String(r[COLS.finStatus]||""));
+  }
+
+  const sla = asNumber(r[COLS.finSla]);
+  const act = asNumber(r[COLS.finActual]);
+  if(sla===null || act===null) return false;
+  const remain = sla - act;
+  return remain >= 0 && remain <= days;
+}
+
+function isExceededExecSLA(r){
+  if(isCanceled(r)) return false;
+  if(EXEC_CLOSED_SET.has(normAr(r[COLS.execStatus]))) return false;
+
+  const late = asNumber(r[COLS.execLate]);
+  if(late!==null && late>0) return true;
+
+  const st = String(r[COLS.execStatus]||"");
+  if(/متأخر/i.test(st)) return true;
+
+  const due = parseDateAny(r[COLS.execDue] || r["تاريخ استحقاق تنفيذي"]);
+  if(due){
+    const remain = _daysDiff(due, _today0());
+    return remain < 0;
+  }
+  return false;
+}
+
+function isExceededFinSLA(r){
+  if(isCanceled(r)) return false;
+  if(FIN_CLOSED_SET.has(normAr(r[COLS.finStatus]))) return false;
+
+  const late = asNumber(r[COLS.finLate]);
+  if(late!==null && late>0) return true;
+
+  const st = String(r[COLS.finStatus]||"");
+  if(/متأخر/i.test(st)) return true;
+
+  const due = parseDateAny(r[COLS.finDue] || r["تاريخ استحقاق مالي"]);
+  if(due){
+    const remain = _daysDiff(due, _today0());
+    return remain < 0;
+  }
+  return false;
+}
+
+
+// Bind UI events once
+bind();
+
+// ===================== Google Sheet Auto-Update (Added) =====================
+// ملاحظة مهمة: التحميل من Google Sheet عبر fetch قد يفشل إذا لم يتم "Publish to web" أو بسبب CORS.
+// الحل الأفضل دائمًا: نشر الشيت للويب بصيغة CSV ثم استخدام رابط export?format=csv&gid=...
+
+const DEFAULT_GS_URL = ""; // ضع الرابط هنا (اختياري)
+let GS_AUTO_TIMER = null;
+
+function _optExists(sel, val){
+  return Array.from(sel.options || []).some(o=>o.value===val);
+}
+
+function captureUIState(){
+  const g = {
+    gGeneral: $("gGeneral").value,
+    gExec: $("gExec").value,
+    gFin: $("gFin").value,
+    gLocation: $("gLocation").value,
+    gProject: $("gProject").value,
+    gBillType: $("gBillType").value,
+    gFrom: $("gFrom").value,
+    gTo: $("gTo").value,
+    gQ: $("gQ").value,
+  };
+  const ex = {
+    exStatus: $("exStatus").value,
+    exLocation: $("exLocation").value,
+    exProject: $("exProject").value,
+    exDelayMin: $("exDelayMin").value,
+    exDelayMax: $("exDelayMax").value,
+    exQ: $("exQ").value,
+    exLimit: $("exLimit").value,
+  };
+  const fi = {
+    fiStatus: $("fiStatus").value,
+    fiLocation: $("fiLocation").value,
+    fiProject: $("fiProject").value,
+    fiDelayMin: $("fiDelayMin").value,
+    fiDelayMax: $("fiDelayMax").value,
+    fiQ: $("fiQ").value,
+    fiLimit: $("fiLimit").value,
+  };
+  return { g, ex, fi, quick: { EXEC_QUICK, FIN_QUICK } };
+}
+
+function restoreUIState(state){
+  if(!state) return;
+
+  // Restore global selects safely
+  const gMap = state.g || {};
+  Object.keys(gMap).forEach(id=>{
+    const el = $(id);
+    if(!el) return;
+    const v = gMap[id] ?? "";
+    if(el.tagName === "SELECT"){
+      el.value = _optExists(el, v) ? v : "";
+    }else{
+      el.value = v;
+    }
+  });
+
+  // Restore exec table filters
+  const exMap = state.ex || {};
+  Object.keys(exMap).forEach(id=>{
+    const el = $(id);
+    if(!el) return;
+    const v = exMap[id] ?? "";
+    if(el.tagName === "SELECT"){
+      el.value = _optExists(el, v) ? v : el.value;
+    }else{
+      el.value = v;
+    }
+  });
+
+  // Restore fin table filters
+  const fiMap = state.fi || {};
+  Object.keys(fiMap).forEach(id=>{
+    const el = $(id);
+    if(!el) return;
+    const v = fiMap[id] ?? "";
+    if(el.tagName === "SELECT"){
+      el.value = _optExists(el, v) ? v : el.value;
+    }else{
+      el.value = v;
+    }
+  });
+
+  // Restore quick modes
+  if(state.quick){
+    EXEC_QUICK = state.quick.EXEC_QUICK || EXEC_QUICK;
+    FIN_QUICK  = state.quick.FIN_QUICK  || FIN_QUICK;
+  }
+}
+
+function applyLoadedText(text, sourceLabel, resetFilters=true){
+  const state = resetFilters ? null : captureUIState();
+
+  RAW = csvParse(text);
+  if(!RAW.length){
+    setStatus(false, "تعذر قراءة البيانات (فارغة/غير صحيحة).");
+    return false;
+  }
+
+  setStatus(true, `تم تحميل البيانات: ${sourceLabel} — ${nfInt.format(RAW.length)} صف`);
+
+  // Build/refresh global filter options
+  setupGlobalFilterOptions();
+
+  if(resetFilters){
+    // Reset filters on manual load for a clean start
+    $("gGeneral").value=""; $("gExec").value=""; $("gFin").value="";
+    $("gLocation").value=""; $("gProject").value=""; $("gBillType").value="";
+    $("gFrom").value=""; $("gTo").value=""; $("gQ").value="";
+
+    $("exStatus").value=""; $("exLocation").value=""; $("exProject").value="";
+    $("exDelayMin").value=""; $("exDelayMax").value=""; $("exQ").value=""; $("exLimit").value="5";
+    $("fiStatus").value=""; $("fiLocation").value=""; $("fiProject").value="";
+    $("fiDelayMin").value=""; $("fiDelayMax").value=""; $("fiQ").value=""; $("fiLimit").value="5";
+
+    EXEC_QUICK="all"; FIN_QUICK="all";
+  } else {
+    // Preserve user's current filters during auto-refresh
+    restoreUIState(state);
+  }
+
+  // Update date range (full dataset)
+  const drAll = computeDateRange(RAW);
+  $("dateRange").textContent = drAll;
+  $("dateRangePrint").textContent = drAll;
+
+  // Rebuild views + render
+  GLOBAL_VIEW = RAW.slice();
+  refreshAll();
+  renderFileInfo();
+  return true;
+}
+
+async function loadFromGoogleSheet({silent=false, resetFilters=false} = {}){
+  const urlEl = $("gsUrl");
+  const url = (urlEl && urlEl.value ? urlEl.value.trim() : "") || DEFAULT_GS_URL || localStorage.getItem("GS_CSV_URL") || "";
+  if(!url){
+    if(!silent) setStatus(false, "ضع رابط Google Sheet CSV في الحقل (export?format=csv&gid=...) ثم جرّب مرة أخرى.");
+    return false;
+  }
+
+  try{
+    if(!silent) setStatus(true, "جاري التحميل من Google Sheet...");
+    const res = await fetchWithFallback(url);
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const text = await res.text();
+    const ok = applyLoadedText(text, "Google Sheet", resetFilters);
+    if(ok){
+      localStorage.setItem("GS_CSV_URL", url);
+      if(!silent) setStatus(true, "تم التحديث من Google Sheet بنجاح.");
+    }
+    return ok;
+  }catch(e){
+    const msg = "فشل التحديث من Google Sheet. تأكد أن الشيت منشور (Publish to web) وأن رابط CSV صحيح. تفاصيل: " + (e && e.message ? e.message : e);
+    if(!silent) setStatus(false, msg);
+    return false;
+  }
+}
+
+function setGsAuto(on){
+  const btn = $("gsAutoBtn");
+  if(on){
+    const sec = Number($("gsInterval").value || 60);
+    if(GS_AUTO_TIMER) clearInterval(GS_AUTO_TIMER);
+    GS_AUTO_TIMER = setInterval(()=> loadFromGoogleSheet({silent:true, resetFilters:false}), Math.max(10,sec)*1000);
+    if(btn) btn.textContent = "تحديث تلقائي: تشغيل";
+  } else {
+    if(GS_AUTO_TIMER) clearInterval(GS_AUTO_TIMER);
+    GS_AUTO_TIMER = null;
+    if(btn) btn.textContent = "تحديث تلقائي: إيقاف";
+  }
+}
+
+// Prefill from storage on load
+(function(){
+  const saved = localStorage.getItem("GS_CSV_URL") || DEFAULT_GS_URL || "";
+  const urlEl = document.getElementById("gsUrl");
+  if(urlEl && saved) urlEl.value = saved;
+})();
+// ===========================================================================
+</script>
+</body>
+</html>
